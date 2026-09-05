@@ -3,127 +3,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eterna - Felicidad</title>
+    <title>Eterna Felicidad - Gestor de Productos</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="styles.css">
 </head>
-<!-- Lightbox para zoom de imágenes -->
-<div id="lightbox" class="lightbox">
-    <span class="close-lightbox">&times;</span>
-    <div class="lightbox-nav">
-        <button class="lightbox-prev">&#10094;</button>
-        <button class="lightbox-next">&#10095;</button>
-    </div>
-    <div class="lightbox-content">
-        <img class="lightbox-image" id="lightbox-image" src="" alt="">
-        <div class="lightbox-caption" id="lightbox-caption"></div>
-    </div>
-</div>
 <body>
     <!-- Encabezado -->
     <header>
         <div class="container">
             <div class="header-content">
-                <div class="logo">
-                    <i>🎪</i> ETERNA FELICIDAD
+                <div class="logo-wrap">
+                    <div class="logo" title="Eterna Felicidad">
+                        🎪 ETERNA FELICIDAD
+                    </div>
+                    <button type="button" class="admin-mini-trigger" aria-label="Acceso administrativo oculto">✦</button>
                 </div>
                 <nav>
                     <ul>
-                        <li><a href="#" class="nav-link active" data-category="all">Inicio</a></li>
-                        <li><a href="#" class="nav-link" data-category="mesas">Mesas y Sillas</a></li>
-                        <li><a href="#" class="nav-link" data-category="centros">Centros de Mesa</a></li>
-                        <li><a href="#" class="nav-link" data-category="ramos">Ramos y Regalos</a></li>
-                        <li><a href="#" class="nav-link" data-category="tarjetas">Tarjetas</a></li>
+                        <li><a href="#" class="nav-link active" data-view="tienda">Tienda</a></li>
+                        <li id="nav-logout" style="display:none;"><a href="#" class="nav-link logout-link">Cerrar Sesión</a></li>
                     </ul>
                 </nav>
             </div>
         </div>
     </header>
 
-    <!-- Sección Hero -->
-    <section class="hero">
-        <div class="container">
-            <h1>Rosas Eternas que Capturan la Belleza y producto para tus Eventos</h1>
-            <p>Descubre nuestra exclusiva colección de rosas preservadas que mantienen su belleza natural por años sin necesidad de cuidados especiales y nuestros productos que harán que tu fiesta sea único.</p>
-        </div>
-    </section>
+    <!-- Vista Tienda -->
+    <div id="tienda-view" class="view active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Rosas Eternas que Capturan la Belleza</h1>
+                <p>Descubre nuestra exclusiva colección para tus eventos especiales</p>
+            </div>
+        </section>
 
-    <!-- Página de Inicio - Categorías -->
-    <section id="home-page" class="page active">
-        <div class="container">
-            <h2 class="section-title">Nuestras Categorías</h2>
-            <div class="categories-grid">
-                <div class="category-card" data-category="mesas">
-                    <div class="category-image">
-                        <img src="imagen/Categorias/mesasC.jpg" alt="Alquiler de Mesas y Sillas">
-                    </div>
-                    <div class="category-info">
-                        <h3>Alquiler de Mesas y Sillas</h3>
-                        <p>Mobiliario para todo tipo de eventos</p>
-                        <button class="btn-category">Ver Catálogo</button>
+        <!-- Catálogo de Productos -->
+        <section class="catalogo-section">
+            <div class="container">
+                <div class="catalogo-header">
+                    <h2 id="catalogo-titulo">Todos los Productos</h2>
+                    <div class="filtros">
+                        <button class="btn-filtro active" data-categoria="all">Todos</button>
+                        <button class="btn-filtro" data-categoria="mesas">Mesas y Sillas</button>
+                        <button class="btn-filtro" data-categoria="centros">Centros de Mesa</button>
+                        <button class="btn-filtro" data-categoria="ramos">Ramos</button>
+                        <button class="btn-filtro" data-categoria="tarjetas">Tarjetas</button>
                     </div>
                 </div>
-
-                <div class="category-card" data-category="centros">
-                    <div class="category-image">
-                        <img src="imagen/Categorias/CentrosC.jpg" alt="Centros de Mesa">
-                    </div>
-                    <div class="category-info">
-                        <h3>Centros de Mesa</h3>
-                        <p>Decoración elegante para tus mesas</p>
-                        <button class="btn-category">Ver Catálogo</button>
-                    </div>
-                </div>
-
-                <div class="category-card" data-category="ramos">
-                    <div class="category-image">
-                        <img src="imagen/Categorias/Ramo1.jpeg" alt="Ramos de Flores y Regalos">
-                    </div>
-                    <div class="category-info">
-                        <h3>Ramos de Flores y Regalos</h3>
-                        <p>Flores frescas y regalos especiales</p>
-                        <button class="btn-category">Ver Catálogo</button>
-                    </div>
-                </div>
-
-                <div class="category-card" data-category="tarjetas">
-                    <div class="category-image">
-                        <img src="images/tarjetas-categoria.jpg" alt="Tarjetas de Invitación">
-                    </div>
-                    <div class="category-info">
-                        <h3>Tarjetas de Invitación</h3>
-                        <p>Diseños únicos para tus invitaciones</p>
-                        <button class="btn-category">Ver Catálogo</button>
-                    </div>
+                <div class="productos-grid" id="productos-grid">
+                    <!-- Se llena dinámicamente -->
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
-    <!-- Páginas de Catálogos por Categoría -->
-    <section id="catalog-pages" class="container">
-        <!-- Las páginas de catálogo se cargarán aquí dinámicamente -->
-    </section>
+    <!-- Vista Administrador -->
+    <div id="admin-view" class="view">
+        <div class="container admin-container">
+            <div class="admin-header">
+                <h1>Panel de Administración</h1>
+                <button class="btn-agregar-producto">+ Agregar Producto</button>
+            </div>
 
-    <!-- Modal para Productos -->
-    <div id="product-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <div id="modal-product-content">
-                <!-- Contenido del producto se carga aquí -->
+            <!-- Formulario Agregar/Editar Producto -->
+            <div id="formulario-producto" class="formulario-producto hidden">
+                <div class="formulario-content">
+                    <h2 id="titulo-formulario">Nuevo Producto</h2>
+                    <form id="form-producto">
+                        <div class="form-group">
+                            <label for="prod-nombre">Nombre *</label>
+                            <input type="text" id="prod-nombre" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prod-descripcion">Descripción</label>
+                            <textarea id="prod-descripcion" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prod-precio">Precio (Q) *</label>
+                                <input type="number" id="prod-precio" min="0" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-categoria">Categoría *</label>
+                                <select id="prod-categoria" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="mesas">Mesas y Sillas</option>
+                                    <option value="centros">Centros de Mesa</option>
+                                    <option value="ramos">Ramos</option>
+                                    <option value="tarjetas">Tarjetas</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prod-imagen">Imagen Principal *</label>
+                            <div class="file-input-wrapper">
+                                <input type="file" id="prod-imagen" accept="image/*" required>
+                                <span class="file-input-label">Haz clic para seleccionar imagen</span>
+                            </div>
+                            <small>Se subirá automáticamente a GitHub</small>
+                            <input type="hidden" id="prod-imagen-url">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prod-imagenes-adicionales">Imágenes Adicionales</label>
+                            <div class="file-input-wrapper">
+                                <input type="file" id="prod-imagenes-adicionales" accept="image/*" multiple>
+                                <span class="file-input-label">Selecciona múltiples imágenes</span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="btn-guardar">Guardar Producto</button>
+                            <button type="button" class="btn btn-secondary" id="btn-cancelar">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Lista de Productos -->
+            <div class="productos-admin">
+                <h2>Productos Registrados</h2>
+                <div class="tabla-productos-container">
+                    <table class="tabla-productos" id="tabla-productos">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Imágenes</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-productos">
+                            <!-- Se llena dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/50241995025" class="whatsapp-float" target="_blank">
-        💬
-        <span class="whatsapp-tooltip">¡Pedidos por WhatsApp!</span>
-    </a>
-    <script src="productoMesas.js"></script>
-    <script src="productoCentros.js"></script>  <!-- PRIMERO los datos -->
-    <script src="productsRamos.js"></script>
-    <script src="productsTarjetas.js"></script>
-    <script src="script.js"></script>           <!-- LUEGO la lógica -->
+    <!-- Modal para ver producto en detalle -->
+    <div id="modal-producto" class="modal hidden">
+        <div class="modal-content">
+            <button class="btn-cerrar-modal">✕</button>
+            <div class="modal-body">
+                <div class="modal-imagenes">
+                    <img id="modal-imagen-principal" src="" alt="">
+                    <div class="modal-imagenes-miniaturas" id="modal-imagenes-miniaturas"></div>
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-nombre"></h2>
+                    <p id="modal-descripcion"></p>
+                    <div class="modal-precio">
+                        <span class="precio-label">Precio:</span>
+                        <span id="modal-precio" class="precio-valor"></span>
+                    </div>
+                    <a id="modal-whatsapp" class="btn-whatsapp-order" href="#" target="_blank" rel="noopener noreferrer">
+                        <span aria-hidden="true">💬</span>
+                        Consultar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <!-- Modal de Login -->
+    <div id="modal-login" class="modal-login hidden">
+        <div class="login-content">
+            <div class="login-header">
+                <h1>🎪 ETERNA FELICIDAD</h1>
+                <h2>Panel de Administración</h2>
+            </div>
+            <form id="form-login">
+                <div class="login-group">
+                    <label for="login-password">Contraseña de Administrador</label>
+                    <input type="password" id="login-password" placeholder="Ingresa la contraseña" required autofocus>
+                </div>
+                <button type="submit" class="btn btn-primary">Ingresar</button>
+            </form>
+            <div id="login-error" class="login-error"></div>
+            <p class="login-info">Solo administradores pueden acceder aquí</p>
+        </div>
+    </div>
+
+    <a href="https://wa.me/50241995025?text=Hola%20Eterna%20Felicidad%2C%20quiero%20más%20información%20sobre%20sus%20productos." class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp">
+        <span class="whatsapp-icon">💬</span>
+        <span>WhatsApp</span>
+    </a>
+
+    <script src="productosIniciales.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
